@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾光纪念日 · 桌面版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>拾光纪念日</h1>
+      <div class="sub">桌面版 · 数据仅保存在本机</div>
+    </div>
+    <div class="today"><div id="todayText"></div><div class="ver">v<span id="versionText"></span></div></div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="hero-label">我们已经在一起</div>
+      <div class="hero-number" id="daysNumber">—<span>天</span></div>
+      <div class="hero-note" id="startNote">还没有设置起点日期</div>
+    </div>
+    <div class="hero-actions">
+      <button class="btn primary" id="setStartBtn">设置起点日期</button>
+      <button class="btn" id="exportBtn">导出备份</button>
+      <button class="btn" id="importBtn">导入备份</button>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><div class="k">下一个整百天</div><div class="v" id="hundredValue">—</div><div class="s" id="hundredSub">设置起点后显示</div></div>
+    <div class="stat"><div class="k">下一个周年</div><div class="v" id="annivValue">—</div><div class="s" id="annivSub">设置起点后显示</div></div>
+    <div class="stat"><div class="k">重要日子</div><div class="v" id="eventCount">0 个</div><div class="s" id="nearestSub">暂无记录</div></div>
+  </div>
+
+  <div class="section-head">
+    <h2>重要日子</h2>
+    <div class="tools">
+      <input type="search" id="searchInput" placeholder="搜索名称或备注" style="width:180px">
+      <button class="btn primary" id="addBtn">+ 新增日子</button>
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="eventGrid"></div>
+  <footer>拾光纪念日桌面版 · 数据文件位于本机用户数据目录</footer>
+</div>
+
+<div class="mask" id="eventMask">
+  <div class="modal">
+    <h3 id="eventModalTitle">新增重要日子</h3>
+    <div class="field"><label>名称</label><input id="fTitle" maxlength="40" placeholder="例如：第一次见面"></div>
+    <div class="row">
+      <div class="field"><label>日期</label><input id="fDate" type="date"></div>
+      <div class="field"><label>类别</label><select id="fKind"><option>纪念日</option><option>生日</option><option>节日</option><option>其他</option></select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>提前提醒（天）</label><input id="fRemind" type="number" min="0" max="365" value="7"></div>
+      <div class="field"><label>&nbsp;</label><label class="check"><input id="fRepeat" type="checkbox"> 每年重复</label></div>
+    </div>
+    <div class="field"><label>备注</label><textarea id="fNote" maxlength="200" rows="2" placeholder="选填"></textarea></div>
+    <div class="error" id="formError"></div>
+    <div class="modal-ops">
+      <button class="btn" id="cancelEvent">取消</button>
+      <button class="btn primary" id="saveEvent">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="startMask">
+  <div class="modal">
+    <h3>设置在一起的日期</h3>
+    <div class="field"><label>起始日期</label><input id="fStart" type="date"></div>
+    <div class="error" id="startError"></div>
+    <div class="modal-ops">
+      <button class="btn" id="clearStart">清除</button>
+      <button class="btn" id="cancelStart">取消</button>
+      <button class="btn primary" id="saveStart">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="confirmMask">
+  <div class="modal" style="max-width:380px">
+    <h3>确认删除</h3>
+    <div id="confirmText" style="font-size:14px"></div>
+    <div class="modal-ops">
+      <button class="btn" id="cancelDelete">取消</button>
+      <button class="btn danger" id="okDelete">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
